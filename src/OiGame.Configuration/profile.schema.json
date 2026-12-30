@@ -1,0 +1,389 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "hwinfo",
+            "notebook",
+            "auto"
+          ]
+        },
+        "intervalMs": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "staleAfterMs": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "startOnLaunch": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "intervalMs",
+        "staleAfterMs",
+        "startOnLaunch"
+      ]
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "restoreOnLaunch": {
+          "type": "boolean"
+        },
+        "frameRate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "easyEffect": {
+          "$ref": "#/$defs/easyEffect"
+        },
+        "spaceEffect": {
+          "$ref": "#/$defs/spaceEffect"
+        },
+        "temperatureEffect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sourceDeviceKey": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "minimumCelsius": {
+              "type": "number"
+            },
+            "maximumCelsius": {
+              "type": "number"
+            },
+            "lowColor": {
+              "$ref": "#/$defs/rgb"
+            },
+            "normalColor": {
+              "$ref": "#/$defs/rgb"
+            },
+            "highColor": {
+              "$ref": "#/$defs/rgb"
+            },
+            "onStale": {
+              "enum": [
+                "hold_last",
+                "sleep"
+              ]
+            }
+          },
+          "required": [
+            "sourceDeviceKey",
+            "minimumCelsius",
+            "maximumCelsius",
+            "lowColor",
+            "normalColor",
+            "highColor",
+            "onStale"
+          ]
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/device"
+          }
+        }
+      },
+      "required": [
+        "restoreOnLaunch",
+        "frameRate",
+        "easyEffect",
+        "spaceEffect",
+        "temperatureEffect",
+        "devices"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "monitoring",
+    "lighting"
+  ],
+  "description": "Proposed replacement application schema, NOT the original CCData schema. Array limits derive from managed inline buffers. SDK parameter ranges and cross-field constraints require adapter validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:igame-reimplementation:config:v1",
+  "$defs": {
+    "rgb": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "r": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        },
+        "g": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        },
+        "b": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "r",
+        "g",
+        "b"
+      ]
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rgbOrder": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "R",
+              "G",
+              "B"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "calibration": {
+          "$ref": "#/$defs/calibration"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "index",
+        "enabled",
+        "length",
+        "rgbOrder",
+        "calibration",
+        "points"
+      ]
+    },
+    "easyEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "Sleep",
+            "Static",
+            "Breath",
+            "ColorCycle",
+            "Rainbow",
+            "Tune",
+            "Flicker",
+            "Lightning",
+            "StarryNight",
+            "ImmersiveGameplay",
+            "Music",
+            "MusicA",
+            "RazerConnect",
+            "StatusDisplay",
+            "MusicC",
+            "MusicD",
+            "NewStart",
+            "Pulse"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/rgb"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sensitivity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direction": {
+          "type": "integer"
+        },
+        "ledCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "type",
+        "color",
+        "brightness",
+        "sensitivity",
+        "speed",
+        "direction",
+        "ledCount"
+      ]
+    },
+    "spaceEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "Sleep",
+            "SpatialColor",
+            "Breath",
+            "ColorCycle",
+            "Rainbow",
+            "Music",
+            "Music2",
+            "Ocean",
+            "Music3",
+            "Music4",
+            "Aurora",
+            "Meteor",
+            "Energy",
+            "Flame",
+            "NewStart",
+            "Pulse"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/rgb"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sensitivity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direction": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "color",
+        "brightness",
+        "sensitivity",
+        "speed",
+        "direction"
+      ]
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "GCard",
+            "MBoard",
+            "DRAM",
+            "ControlBox",
+            "KeyBoard",
+            "USBLED"
+          ]
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "DeviceCalc",
+            "EasyCalc",
+            "SpaceCalc",
+            "Win11Mode"
+          ]
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/channel"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "deviceEffect": {
+          "$ref": "#/$defs/easyEffect"
+        }
+      },
+      "required": [
+        "family",
+        "deviceId",
+        "mode",
+        "channels"
+      ]
+    }
+  }
+}

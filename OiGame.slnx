@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OiGame.App/OiGame.App.csproj" />
+    <Project Path="src/OiGame.Configuration/OiGame.Configuration.csproj" />
+    <Project Path="src/OiGame.Lighting/OiGame.Lighting.csproj" />
+    <Project Path="src/OiGame.Monitoring/OiGame.Monitoring.csproj" />
+    <Project Path="src/OiGame.Sdk/OiGame.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/sdk/">
+    <Project Path="../OiGame.Hardware/Devices/OiGame.Hardware.Devices.csproj" />
+    <Project Path="../OiGame.Hardware/Lighting/OiGame.Hardware.Lighting.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OiGame.Sdk.Tests/OiGame.Sdk.Tests.csproj" />
+    <Project Path="tests/OiGame.Configuration.Tests/OiGame.Configuration.Tests.csproj" />
+    <Project Path="tests/OiGame.Lighting.Tests/OiGame.Lighting.Tests.csproj" />
+    <Project Path="tests/OiGame.Monitoring.Tests/OiGame.Monitoring.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/OiGame.SdkCheck/OiGame.SdkCheck.csproj" />
+  </Folder>
+</Solution>

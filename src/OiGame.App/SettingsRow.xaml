@@ -1,0 +1,40 @@
+<UserControl
+    x:Class="OiGame.App.SettingsRow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="AccentButtonForeground"/>
+        <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="AccentButtonForegroundPointerOver"/>
+        <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="AccentButtonForegroundPressed"/>
+        <Style x:Key="SubItemStyle" TargetType="Grid" BasedOn="{StaticResource SettingsSubItemStyle}">
+            <Setter Property="CornerRadius" Value="0,0,6,6"/>
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorSecondaryBrush}"/>
+            <Setter Property="BorderThickness" Value="1,0,1,1"/>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <Grid x:Name="Card" Style="{StaticResource SettingsCardStyle}" SizeChanged="OnRowSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <FontIcon x:Name="Icon" FontSize="20" Width="20" Margin="0,0,16,0" HorizontalAlignment="Left"
+                      VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"/>
+            <StackPanel x:Name="Details" Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <TextBlock x:Name="Label" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" Visibility="Collapsed"/>
+                <TextBlock x:Name="Description" Style="{StaticResource CaptionTextBlockStyle}" Visibility="Collapsed"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <ContentPresenter x:Name="Value" Grid.Column="2" Margin="12,0,0,0"
+                              HorizontalAlignment="Right" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" Visibility="Collapsed"/>
+            <ContentPresenter x:Name="Body" Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0"
+                              HorizontalContentAlignment="Stretch" Visibility="Collapsed"/>
+        </Grid>
+        <StackPanel x:Name="SubItems" Visibility="Collapsed"/>
+    </StackPanel>
+</UserControl>

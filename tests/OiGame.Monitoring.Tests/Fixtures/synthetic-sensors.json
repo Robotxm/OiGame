@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "cpu [#0]: synthetic",
+    "Temp": [],
+    "Volt": [{"Name": "Core VID", "Unit": "V", "Value": 1.1}],
+    "Fan": [],
+    "Power": [{"Name": "CPU Package Power", "Unit": "W", "Value": 75}],
+    "Clock": [{"Name": "Core 0 Clock", "Unit": "MHz", "Value": 4200}],
+    "Usage": [{"Name": "Total CPU Usage", "Unit": "%", "Value": 35}],
+    "Other": []
+  },
+  {
+    "Name": "cpu [#0]: synthetic: dts",
+    "Temp": [{"Name": "Core Temperatures", "Unit": "°C", "Value": 52}],
+    "Volt": [], "Fan": [], "Power": [], "Clock": [], "Usage": [], "Other": []
+  },
+  {
+    "Name": "system: synthetic",
+    "Temp": [], "Volt": [], "Fan": [], "Power": [], "Clock": [], "Usage": [],
+    "Other": [
+      {"Name": "Physical Memory Used", "Unit": "MiB", "Value": 12288},
+      {"Name": "Physical Memory Available", "Unit": "MiB", "Value": 4096},
+      {"Name": "Physical Memory Load", "Unit": "%", "Value": 75}
+    ]
+  },
+  {
+    "Name": "memory timings",
+    "Temp": [], "Volt": [], "Fan": [], "Power": [],
+    "Clock": [{"Name": "Memory Clock", "Unit": "MHz", "Value": 3200}],
+    "Usage": [], "Other": []
+  }
+]

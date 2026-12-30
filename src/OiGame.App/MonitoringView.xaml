@@ -1,0 +1,106 @@
+<UserControl
+    x:Class="OiGame.App.MonitoringView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <DataTemplate x:Key="SensorRowTemplate">
+            <Grid Style="{StaticResource SettingsSubItemStyle}" ColumnSpacing="16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Spacing="2" Margin="36,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="ReadingName" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="Source" Style="{StaticResource SecondaryTextStyle}"
+                               FontSize="12" TextWrapping="Wrap" Visibility="Collapsed"/>
+                </StackPanel>
+                <TextBlock x:Name="ReadingValue" Grid.Column="1" TextAlignment="Right"
+                           VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </Grid>
+        </DataTemplate>
+        <Style x:Key="NetworkSpeedButtonStyle" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,0,-6,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel Style="{StaticResource SettingsPageStyle}">
+        <StackPanel Style="{StaticResource SettingsGroupStyle}">
+            <TextBlock Text="性能概览" Style="{StaticResource SettingsHeadingStyle}"/>
+            <Grid x:Name="MetricGrid" ColumnSpacing="4" RowSpacing="4" SizeChanged="OnMetricGridSizeChanged">
+                <Grid.Resources>
+                    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#1ADA2B2E"/>
+                    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#26DA2B2E"/>
+                    <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="ToggleButtonBackgroundChecked"/>
+                    <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="{StaticResource SystemAccentColorLight1}"/>
+                    <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="ToggleButtonBorderBrushChecked"/>
+                    <StaticResource x:Key="ToggleButtonBorderBrushCheckedPressed" ResourceKey="ToggleButtonBorderBrushChecked"/>
+                    <Style x:Key="SelectedMetricValue" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{ThemeResource AccentTextBrush}"/>
+                    </Style>
+                    <Style x:Key="MetricButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource DefaultToggleButtonStyle}">
+                        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+                        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="16,12"/>
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Grid.Resources>
+            </Grid>
+            <Grid Style="{StaticResource SettingsCardStyle}">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Name="ChartTitle" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock x:Name="ChartUnit" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                    </StackPanel>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid x:Name="ChartAxis" MinWidth="22"/>
+                        <Grid Grid.Column="1" Height="182" Margin="0,7" Background="{ThemeResource PlotBackgroundBrush}">
+                            <Path x:Name="ChartGridLines" Margin="1" Stroke="{ThemeResource PlotGridBrush}" StrokeThickness="1"/>
+                            <Canvas x:Name="Chart" Margin="1" SizeChanged="OnChartSizeChanged">
+                                <Canvas.Resources>
+                                    <Style TargetType="Polyline">
+                                        <Setter Property="Stroke" Value="{ThemeResource AccentLineBrush}"/>
+                                    </Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{ThemeResource AccentLineBrush}"/>
+                                    </Style>
+                                    <Style TargetType="Polygon">
+                                        <Setter Property="Fill" Value="{ThemeResource AccentLineBrush}"/>
+                                    </Style>
+                                </Canvas.Resources>
+                            </Canvas>
+                            <Rectangle Stroke="{ThemeResource ControlStrokeColorSecondaryBrush}" StrokeThickness="1" IsHitTestVisible="False"/>
+                            <Border x:Name="NoData" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Background="{ThemeResource PlotBackgroundBrush}" Padding="12,4">
+                                <TextBlock Text="暂无有效读数" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Style="{StaticResource SettingsGroupStyle}">
+            <Grid ColumnSpacing="12" Margin="0,0,0,6" SizeChanged="OnFilterBarSizeChanged">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <TextBlock Text="传感器" Style="{StaticResource SettingsHeadingStyle}" Margin="0"/>
+                <TextBox x:Name="Filter" Grid.Column="1" HorizontalAlignment="Right" Width="320"
+                         PlaceholderText="筛选设备、指标或原始名称…" AutomationProperties.Name="筛选传感器"/>
+            </Grid>
+            <StackPanel x:Name="SensorGroups" Style="{StaticResource SettingsGroupStyle}"/>
+            <Grid x:Name="EmptyState" Style="{StaticResource SettingsCardStyle}" Visibility="Collapsed">
+                <TextBlock Text="没有匹配的传感器。" VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"/>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel x:Name="InventorySection" Style="{StaticResource SettingsGroupStyle}" Visibility="Collapsed">
+            <TextBlock Text="硬件信息" Style="{StaticResource SettingsHeadingStyle}"/>
+            <StackPanel x:Name="Inventory" Style="{StaticResource SettingsGroupStyle}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

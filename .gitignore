@@ -1,0 +1,23 @@
+# .NET build, publish and test output
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+*.binlog
+*.log
+
+# Local benchmarks, hardware probes and screenshots
+/validation/
+
+# IDE and per-user settings
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+
+# Local signing and publishing credentials
+*.pfx
+*.p12
+*.publishsettings

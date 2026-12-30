@@ -1,0 +1,187 @@
+<UserControl
+    x:Class="OiGame.App.BasicLightingView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:OiGame.App"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="LightingIcons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ValueText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <Setter Property="Width" Value="44"/>
+                <Setter Property="TextAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+            </Style>
+            <Style x:Key="EffectTile" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+            </Style>
+            <Style x:Key="SelectedEffectTile" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource AccentSurfaceBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource AccentLineBrush}"/>
+                <Setter Property="Foreground" Value="{ThemeResource AccentTextBrush}"/>
+            </Style>
+            <Style x:Key="SelectedEffectStroke" TargetType="Path" BasedOn="{StaticResource EffectStroke}">
+                <Setter Property="Stroke" Value="{ThemeResource AccentTextBrush}"/>
+            </Style>
+            <Style x:Key="DirectionArrow" TargetType="Path" BasedOn="{StaticResource EffectStroke}">
+                <Setter Property="Width" Value="14"/>
+                <Setter Property="Height" Value="14"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0,2,0,0"/>
+                <Setter Property="Stroke" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+                <Setter Property="StrokeThickness" Value="1.25"/>
+            </Style>
+            <ControlTemplate x:Key="EffectTileTemplate" TargetType="Button">
+                <Grid Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                      BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal"/>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters><Setter Target="Highlight.Opacity" Value="0.42"/></VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters><Setter Target="Highlight.Opacity" Value="0.22"/></VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Border x:Name="Highlight" Background="{ThemeResource SubtleFillColorTertiaryBrush}" Opacity="0" CornerRadius="5" IsHitTestVisible="False"/>
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                      Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                </Grid>
+            </ControlTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Style="{StaticResource SettingsPageStyle}">
+        <StackPanel Style="{StaticResource SettingsGroupStyle}">
+            <Grid Margin="0,0,0,6">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <SelectorBar x:Name="Modes" HorizontalAlignment="Left" Margin="-12,0,0,0" AutomationProperties.Name="灯效范围">
+                    <SelectorBarItem x:Name="GlobalTab" Text="全局灯效"/>
+                    <SelectorBarItem x:Name="SpaceTab" Text="空间灯效"/>
+                </SelectorBar>
+                <Button x:Name="TurnOff" Content="关闭选中灯光" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid x:Name="Effects" ColumnSpacing="4" RowSpacing="4" AutomationProperties.Name="灯效模式"/>
+        </StackPanel>
+
+        <StackPanel Style="{StaticResource SettingsGroupStyle}">
+            <TextBlock Text="效果设置" Style="{StaticResource SettingsHeadingStyle}"/>
+            <local:SettingsRow x:Name="BrightnessRow" Glyph="&#xE706;" Title="亮度" EditorWidth="356">
+                <local:SettingsRow.Editor>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Slider x:Name="Brightness" Maximum="100" Value="100" AutomationProperties.Name="亮度百分比"/>
+                        <TextBlock x:Name="BrightnessValue" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                    </Grid>
+                </local:SettingsRow.Editor>
+            </local:SettingsRow>
+            <local:SettingsRow x:Name="SpeedRow" Glyph="&#xEC4A;" Title="速度" EditorWidth="356">
+                <local:SettingsRow.Editor>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Slider x:Name="Speed" Minimum="1" Maximum="5" StepFrequency="1" AutomationProperties.Name="速度"/>
+                        <TextBlock x:Name="SpeedValue" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                    </Grid>
+                </local:SettingsRow.Editor>
+            </local:SettingsRow>
+            <local:SettingsRow x:Name="SensitivityRow" Glyph="&#xE9D9;" Title="灵敏度" EditorWidth="356">
+                <local:SettingsRow.Editor>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Slider x:Name="Sensitivity" Maximum="255" StepFrequency="1" AutomationProperties.Name="灵敏度"/>
+                        <TextBlock x:Name="SensitivityValue" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                    </Grid>
+                </local:SettingsRow.Editor>
+            </local:SettingsRow>
+            <local:SettingsRow x:Name="Direction" Glyph="&#xE7AD;" Title="方向">
+                <local:SettingsRow.Editor>
+                    <toolkit:Segmented x:Name="DirectionSelector" SelectionMode="Single" AutomationProperties.Name="方向">
+                        <toolkit:SegmentedItem AutomationProperties.Name="顺时针">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path x:Name="ClockwiseArrow" Style="{StaticResource DirectionArrow}"
+                                      Data="M12.7 8.2 A5.8 5.8 0 1 1 12 4.2 M8.6 4.2 H12 V0.8"/>
+                                <TextBlock Text="顺时针" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </toolkit:SegmentedItem>
+                        <toolkit:SegmentedItem AutomationProperties.Name="逆时针">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path x:Name="CounterclockwiseArrow" Style="{StaticResource DirectionArrow}"
+                                      Data="M1.3 8.2 A5.8 5.8 0 1 0 2 4.2 M5.4 4.2 H2 V0.8"/>
+                                <TextBlock Text="逆时针" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </toolkit:SegmentedItem>
+                    </toolkit:Segmented>
+                </local:SettingsRow.Editor>
+            </local:SettingsRow>
+            <local:SettingsRow x:Name="Palette" Glyph="&#xE790;" Title="颜色">
+                <local:SettingsRow.Editor>
+                    <DropDownButton x:Name="ColorButton" Height="{StaticResource AppButtonHeight}" AutomationProperties.Name="精确选色">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse x:Name="Sample" Height="14" Width="14" Style="{StaticResource ColorSampleStyle}"/>
+                            <TextBlock x:Name="Hex" FontFamily="Consolas" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <DropDownButton.Flyout>
+                            <Flyout>
+                                <ColorPicker x:Name="Picker" IsAlphaEnabled="False" IsMoreButtonVisible="False" IsHexInputVisible="True"/>
+                            </Flyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                </local:SettingsRow.Editor>
+                <local:SettingsRow.SubItemContent>
+                    <Grid x:Name="ColorTools" Margin="0,8" ColumnSpacing="20" SizeChanged="OnColorToolsSizeChanged">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <primitives:ColorSpectrum x:Name="Wheel" Shape="Ring" Components="HueSaturation"
+                            Width="128" Height="128" HorizontalAlignment="Right" AutomationProperties.Name="选择色相和饱和度"/>
+                        <Grid x:Name="SwatchGrid" Grid.Column="1" ColumnSpacing="10" RowSpacing="10"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </local:SettingsRow.SubItemContent>
+            </local:SettingsRow>
+            <local:SettingsRow x:Name="Chroma" Glyph="&#xEA80;" Title="Razer Chroma"
+                Subtitle="需要开启幻彩互联并应用灯效。"/>
+            <local:SettingsRow x:Name="Temperature" Glyph="&#xE9CA;" Title="温度联动"/>
+            <local:SettingsRow x:Name="Preview" Glyph="&#xECA5;" Title="灯珠布局" Subtitle="100 × 100">
+                <local:SettingsRow.Editor>
+                    <Button x:Name="Adjust" Content="空间布局调整">
+                        <Button.Flyout>
+                            <Flyout>
+                                <StackPanel Spacing="12" MaxWidth="286">
+                                    <TextBlock Text="空间布局调整" Style="{StaticResource CardTitleStyle}"/>
+                                    <ComboBox x:Name="Channel" HorizontalAlignment="Stretch" Header="灯光通道"/>
+                                    <ComboBox x:Name="OrientationBox" HorizontalAlignment="Stretch" Header="排列方式">
+                                        <ComboBoxItem Content="水平"/><ComboBoxItem Content="垂直"/>
+                                    </ComboBox>
+                                    <Slider x:Name="Offset" Header="位置" Minimum="0" Maximum="99" StepFrequency="1"/>
+                                    <CheckBox x:Name="Reverse" Content="反转灯珠顺序"/>
+                                    <TextBlock Text="未选择空间灯效时，布局仅供预览。还原可恢复本次进入页面时的布局。"
+                                               TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                                    <Button x:Name="Undo" Content="还原坐标"/>
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </local:SettingsRow.Editor>
+                <local:SettingsRow.BodyContent>
+                    <Border CornerRadius="4" Padding="9" Background="{ThemeResource PlotBackgroundBrush}">
+                        <Grid Height="120" x:Name="Map" AutomationProperties.Name="已选通道的空间坐标示意">
+                            <Path x:Name="Guides" Stroke="{ThemeResource PlotGridBrush}" StrokeThickness="1"/>
+                            <Path x:Name="Leds" Stroke="{ThemeResource TextFillColorTertiaryBrush}" StrokeThickness="0.8"/>
+                            <TextBlock x:Name="EmptyMap" Text="没有已选通道" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </Grid>
+                    </Border>
+                </local:SettingsRow.BodyContent>
+            </local:SettingsRow>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

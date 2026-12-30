@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNTHETIC fixture: manually constructed; never captured from a device or hardware DLL. -->
+<Report>
+  <COMPUTER>
+    <Property><Entry>Operating System</Entry><Description>Synthetic Windows</Description></Property>
+    <Property><Entry>Computer Brand Name</Entry><Description>Synthetic Test Machine</Description></Property>
+    <SubNodes>
+      <CPU>
+        <SubNode>
+          <NodeName>Intel Synthetic CPU</NodeName>
+          <Property><Entry>Number of CPU Cores</Entry><Description>8</Description></Property>
+          <Property><Entry>Number of Logical CPUs</Entry><Description>16</Description></Property>
+          <Property><Entry>CPU HFM (Base)</Entry><Description>3600 MHz</Description></Property>
+          <Property><Entry>CPU Turbo Max</Entry><Description>5000 MHz</Description></Property>
+        </SubNode>
+      </CPU>
+      <MOBO />
+      <MEMORY>
+        <Property><Entry>Total Memory Size</Entry><Description>16 GBytes</Description></Property>
+        <Property><Entry>Current Memory Clock</Entry><Description>3200.0 MHz</Description></Property>
+        <Property><Entry>Memory Channels Active</Entry><Description>2</Description></Property>
+      </MEMORY>
+      <VIDEO />
+      <DRIVES />
+      <MONITOR />
+    </SubNodes>
+  </COMPUTER>
+</Report>

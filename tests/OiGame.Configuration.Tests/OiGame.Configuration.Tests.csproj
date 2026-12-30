@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/OiGame.Configuration/OiGame.Configuration.csproj" /></ItemGroup>
+  <ItemGroup><None Include="Fixtures/config.example.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/OiGame.App/AppearancePreferences.cs" Link="AppearancePreferences.cs" />
+    <Compile Include="../../src/OiGame.App/AutoStartAccess.cs" Link="AutoStartAccess.cs" />
+    <Compile Include="../../src/OiGame.App/AutoStartTask.cs" Link="AutoStartTask.cs" />
+  </ItemGroup>
+</Project>

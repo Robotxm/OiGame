@@ -1,0 +1,101 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWinUI>true</UseWinUI>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/OiGame.ico</ApplicationIcon>
+    <AssemblyName>OiGame</AssemblyName>
+    <RootNamespace>OiGame.App</RootNamespace>
+    <ApplicationTitle>OiGame</ApplicationTitle>
+    <Version>0.2.0-preview.8</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WinUI includes Assets as loose content by default. The ICO is compiled into the EXE. -->
+    <Content Remove="Assets/OiGame.ico;Assets/OiGame.scale-*.png" />
+    <EmbeddedResource Include="Assets/OiGame.scale-*.png" LogicalName="%(Filename)%(Extension)" />
+    <None Include="../../third-party/PawnIO_setup.exe" Link="PawnIO_setup.exe"
+             CopyToOutputDirectory="IfDifferent" CopyToPublishDirectory="IfDifferent" />
+    <None Include="../../third-party/licenses/**/*" Link="licenses/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.261208" GeneratePathProperty="true" />
+    <Content Include="$(PkgCommunityToolkit_WinUI_Controls_Segmented)/License.md" Link="licenses/WindowsCommunityToolkit.LICENSE.md"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="11.0.1" />
+    <PackageReference Include="WinUIEdit" Version="0.0.5-prerelease" GeneratePathProperty="true" />
+    <Content Include="$(PkgWinUIEdit)/LICENSE" Link="WinUIEdit.LICENSE.txt"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../OiGame.Monitoring/OiGame.Monitoring.csproj" />
+    <ProjectReference Include="../OiGame.Lighting/OiGame.Lighting.csproj" />
+    <ProjectReference Include="../OiGame.Configuration/OiGame.Configuration.csproj" />
+    <ProjectReference Include="../OiGame.Sdk/OiGame.Sdk.csproj" />
+  </ItemGroup>
+  <Target Name="FilterOiGamePublishFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <!-- Servicing builds of the old .NET runtime can have newer timestamps than the new runtime. -->
+      <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'">
+        <CopyToPublishDirectory>IfDifferent</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+      <!-- WinUIEdit ships its native debug symbols alongside the runtime DLL. -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'WinUIEditor.pdb'" />
+      <!-- WinUI ships native MUI files, which SatelliteResourceLanguages does not filter. -->
+      <_WinUIMui Include="@(ResolvedFileToPublish)"
+                 Condition="'%(ResolvedFileToPublish.Extension)' == '.mui' and
+                            ('%(ResolvedFileToPublish.Filename)' == 'Microsoft.UI.Xaml.dll' or
+                             '%(ResolvedFileToPublish.Filename)' == 'Microsoft.UI.Xaml.Phone.dll')">
+        <Language>$([System.IO.Path]::GetDirectoryName('%(ResolvedFileToPublish.RelativePath)'))</Language>
+      </_WinUIMui>
+      <ResolvedFileToPublish Remove="@(_WinUIMui)" />
+      <ResolvedFileToPublish Include="@(_WinUIMui)"
+                             Condition="'%(_WinUIMui.Language)' == 'zh-CN' or
+                                        '%(_WinUIMui.Language)' == 'zh-TW' or
+                                        '%(_WinUIMui.Language)' == 'en-US'">
+        <RelativePath Condition="'%(_WinUIMui.Language)' == 'en-US'">en-US\%(_WinUIMui.Filename)%(_WinUIMui.Extension)</RelativePath>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+  <!-- Incremental builds and publishes remove obsolete files but leave empty directories. -->
+  <Target Name="CleanEmptyBuildAssets" AfterTargets="Build" Condition="'$(TargetDir)' != ''">
+    <RemoveDir Directories="$(TargetDir)Assets"
+               Condition="Exists('$(TargetDir)Assets') and
+                          $([System.IO.Directory]::GetFiles('$(TargetDir)Assets').Length) == 0 and
+                          $([System.IO.Directory]::GetDirectories('$(TargetDir)Assets').Length) == 0" />
+  </Target>
+  <Target Name="CleanEmptyPublishDirectories" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
+    <ItemGroup>
+      <_OmittedWinUIMui Include="@(_WinUIMui)" Exclude="@(ResolvedFileToPublish)" />
+      <_ObsoleteDir Include="@(_OmittedWinUIMui->'$(PublishDir)%(Language)'->Distinct())" />
+      <_ObsoleteDir Include="$(PublishDir)Assets" />
+    </ItemGroup>
+    <RemoveDir Directories="%(_ObsoleteDir.Identity)"
+               Condition="Exists('%(_ObsoleteDir.Identity)') and
+                          $([System.IO.Directory]::GetFiles('%(_ObsoleteDir.FullPath)').Length) == 0 and
+                          $([System.IO.Directory]::GetDirectories('%(_ObsoleteDir.FullPath)').Length) == 0" />
+  </Target>
+  <!-- Unpackaged MRT publish omits app resources: WindowsAppSDK issues #6720 / #6394. -->
+  <Target Name="PublishOiGameXamlResources" BeforeTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="$(GenerateProjectPriFile)">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(ProjectPriFullPath)" Condition="Exists('$(ProjectPriFullPath)')">
+        <RelativePath>$(ProjectPriFileName)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+      <_OiGameXamlFile Include="$(TargetDir)**\*.xbf" />
+      <ResolvedFileToPublish Include="@(_OiGameXamlFile)">
+        <RelativePath>%(_OiGameXamlFile.RecursiveDir)%(_OiGameXamlFile.Filename)%(_OiGameXamlFile.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

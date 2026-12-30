@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "monitoring": {
+    "provider": "auto",
+    "intervalMs": 1000,
+    "staleAfterMs": 5000,
+    "startOnLaunch": true
+  },
+  "lighting": {
+    "restoreOnLaunch": false,
+    "frameRate": 40,
+    "easyEffect": {
+      "type": "Rainbow",
+      "color": [255, 0, 0],
+      "brightness": 1.0,
+      "sensitivity": 10,
+      "speed": 5,
+      "ledCount": 100,
+      "direction": 0
+    },
+    "spaceEffect": {
+      "type": "Rainbow",
+      "color": [255, 0, 0],
+      "brightness": 1.0,
+      "sensitivity": 10,
+      "speed": 5,
+      "direction": 0
+    },
+    "temperatureEffect": {
+      "sourceDeviceKey": null,
+      "minimumCelsius": 40,
+      "maximumCelsius": 75,
+      "lowColor": [20, 255, 212],
+      "normalColor": [255, 206, 10],
+      "highColor": [255, 0, 0],
+      "onStale": "hold_last"
+    },
+    "devices": []
+  }
+}

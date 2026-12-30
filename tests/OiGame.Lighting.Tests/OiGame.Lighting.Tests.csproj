@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/OiGame.Lighting/OiGame.Lighting.csproj" />
+    <ProjectReference Include="../../src/OiGame.Monitoring/OiGame.Monitoring.csproj" />
+    <ProjectReference Include="../../src/OiGame.Configuration/OiGame.Configuration.csproj" />
+    <ProjectReference Include="../../src/OiGame.Sdk/OiGame.Sdk.csproj" />
+    <Compile Include="../../src/OiGame.App/BasicLightingScene.cs" Link="BasicLightingScene.cs" />
+    <Compile Include="../../src/OiGame.App/UserFeedback.cs" Link="UserFeedback.cs" />
+    <Compile Include="../../src/OiGame.App/LightingSelection.cs" Link="LightingSelection.cs" />
+    <Compile Include="../../src/OiGame.App/LightingPreferences.cs" Link="LightingPreferences.cs" />
+    <Compile Include="../../src/OiGame.App/EditQueue.cs" Link="EditQueue.cs" />
+    <Compile Include="../../src/OiGame.App/LightingProfile.cs" Link="LightingProfile.cs" />
+    <Compile Include="../../src/OiGame.App/DeviceStartup.cs" Link="DeviceStartup.cs" />
+  </ItemGroup>
+</Project>
