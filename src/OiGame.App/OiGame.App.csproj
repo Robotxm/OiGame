@@ -15,7 +15,7 @@
     <AssemblyName>OiGame</AssemblyName>
     <RootNamespace>OiGame.App</RootNamespace>
     <ApplicationTitle>OiGame</ApplicationTitle>
-    <Version>0.2.0-preview.8</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <!-- WinUI includes Assets as loose content by default. The ICO is compiled into the EXE. -->
